@@ -1,0 +1,174 @@
+@font-face {
+    font-family: 'Niagara Solid';
+    src: local('Niagara Solid'), local('NiagaraSolid');
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+}
+
+.hide {
+    display: none;
+}
+
+.sm-font {
+    font-size: 0.8rem;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+}
+
+h1, h2, h3, h4, h5, h6, .niagara {
+    font-family: 'Niagara Solid', 'Montserrat', serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06rem;
+}
+
+h2 {
+    font-size: 2.35rem;
+}
+
+p, .montesserat {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.montesserat {
+    text-transform: uppercase;
+}
+
+.disclaimer {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    text-transform: none;
+    font-style: italic;
+    font-size: 12px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    padding-bottom: 0.1rem;
+    border-bottom: 2px dotted white;
+}
+
+.btn-primary {
+    background-color: goldenrod;
+    border-color: goldenrod;
+    color: #330404;
+    font-weight: 600;
+    max-width: 200px;
+}
+
+.small-banner {
+    text-align: center;
+    padding: 0.5rem 1rem;
+    margin: 0 auto;
+    text-transform: uppercase;
+}
+
+.hero {
+    background-image: url('../images/Vintage Candlelit Christmas Tree.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    color: white;
+
+    > * {
+        padding: 1.5rem 1rem;
+        margin-bottom: 0;
+    }
+
+    h1 { 
+        font-size: 10vh;
+        line-height: 1;
+        margin-top: auto;
+        text-shadow: 0px 0px 10px black;
+
+        span.montesserat {
+            display: block;
+            font-size: 1.55rem;
+        }
+    }
+    
+    .niagara {
+        font-size: 5vh;
+    }
+
+    @media (max-width: 768px) {
+        background-image: url('../images/Vintage Candlelit Christmas Tree-mobile.jpg');
+        background-size: 700px;
+        background-position-y: center;
+        background-position-x: 35%;
+        justify-content: space-between;
+        height: 500px;
+        text-align: center;
+
+        > * {
+            padding: 1.5rem 0rem;
+        }
+        h1 {
+            font-size: 7vh;
+            margin-top: 0px;
+        }
+        .niagara {
+            font-size: 4vh;
+        }
+    }
+}
+
+.bg-red {
+    background-color: #330404;
+    color: white;
+}
+
+.description {
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+
+.event-details {
+    display: flex;
+    gap: 0.5rem;
+
+    p {
+        font-weight: 600;
+        // text-transform: uppercase;
+    }
+
+    i {
+        font-size: 1rem;
+        vertical-align: center;
+        color: goldenrod;
+    }
+}
+
+table.ticket-details {
+    margin-bottom: 1rem;
+    width: 100%;
+
+    th, td {
+        padding: 0.5rem 0.5rem 0.5rem 0;
+        vertical-align: top;
+        text-transform: uppercase;
+
+        &[colspan="3"] {
+            border-bottom: 1px solid white;
+        }
+
+        .sm-font {
+            font-weight: 400;
+        }
+    }
+
+    .buy-cta {
+        text-align: right;
+    }
+}
+
+h3 {
+    font-size: 1.5rem;
+}
