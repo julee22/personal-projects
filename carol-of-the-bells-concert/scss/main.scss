@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'Niagara Solid';
-    src: local('Niagara Solid'), local('NiagaraSolid');
+    src: local('Niagara Solid'), local('NiagaraSolid'), url('../fonts/NIAGSOL.ttf') format('truetype');
     font-style: normal;
     font-weight: normal;
     font-display: swap;
@@ -60,6 +60,11 @@ a {
     color: #330404;
     font-weight: 600;
     max-width: 200px;
+
+    &:hover {
+        background-color: #907b03;
+        border-color: #907b03;
+    }
 }
 
 .small-banner {
@@ -67,6 +72,14 @@ a {
     padding: 0.5rem 1rem;
     margin: 0 auto;
     text-transform: uppercase;
+}
+
+.bell-banner {
+    background-image: url('../images/bell.svg');
+    background-size: contain;
+    background-repeat: repeat no-repeat;
+    height: 40px;
+    width: 100vw;
 }
 
 .hero {
@@ -128,6 +141,9 @@ a {
 .description {
     padding: 1.5rem;
     margin: 1rem 0;
+    @media (max-width: 768px) {
+        padding: 1.5rem 0.5rem;
+    }
 }
 
 .event-details {
@@ -150,14 +166,14 @@ table.ticket-details {
     margin-bottom: 1rem;
     width: 100%;
 
+    tr:first-child th, tr:first-child td {
+        border-bottom: 1px solid white;
+    }
+
     th, td {
         padding: 0.5rem 0.5rem 0.5rem 0;
         vertical-align: top;
         text-transform: uppercase;
-
-        &[colspan="3"] {
-            border-bottom: 1px solid white;
-        }
 
         .sm-font {
             font-weight: 400;
