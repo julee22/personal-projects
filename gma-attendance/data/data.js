@@ -59,6 +59,14 @@ const studentList = [
         "name": "valentina",
         "time": "1:15 - 1:30 PM"
     },
+    {
+        "name": "lauren",
+        "time": ""
+    },
+    {
+        "name": "lorraine",
+        "time": ""
+    },
 ];
 
 confirmedAttendance = [];
