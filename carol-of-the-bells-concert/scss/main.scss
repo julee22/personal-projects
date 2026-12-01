@@ -1,6 +1,11 @@
 @font-face {
-    font-family: 'Niagara Solid';
-    src: local('Niagara Solid'), local('NiagaraSolid'), url('../fonts/NIAGSOL.ttf') format('truetype');
+    font-family: "Niagara Solid";
+    src: local("Niagara Solid"), local("NiagaraSolid"),
+    url("../fonts/Niagara Solid.ttf")format("embedded-opentype"),
+    url("../fonts/Niagara Solid.woff2")format("woff2"),
+    url("../fonts/Niagara Solid.woff")format("woff"),
+    url("../fonts/Niagara Solid.ttf")format("truetype"),
+    url("../fonts/Niagara Solid.svg#Niagara Solid")format("svg");
     font-style: normal;
     font-weight: normal;
     font-display: swap;
