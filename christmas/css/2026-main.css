@@ -1,0 +1,38 @@
+body {
+	margin: 0px auto;
+	box-sizing: border-box;
+	font-size: 16px;
+	font-family: Georgia, 'Times New Roman', Times, serif;
+	color: black;
+}
+
+.show {
+	/* display: block; */
+	opacity: 1;
+	position: relative;
+}
+
+.hide {
+	/* display: none; */
+	opacity: 0;
+	position: absolute;
+	top: -10000px;
+}
+
+.special-font, h1, h2 {
+	font-family: 'Grenze Gotisch', Georgia, 'Times New Roman', Times, serif;
+}
+
+.letter-page {
+    background-image: url("https://i.pinimg.com/736x/2c/5e/a4/2c5ea4f663c6e4ae9d96fa1801254b8a.jpg");
+    background-size: cover;
+    min-height: 700px;
+    padding: 60px;
+    margin: 50px auto;
+}
+
+@media (max-width: 768) {
+    .letter-page {
+       padding: 30px;
+    }
+}
