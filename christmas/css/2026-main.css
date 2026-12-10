@@ -2,8 +2,9 @@ body {
 	margin: 0px auto;
 	box-sizing: border-box;
 	font-size: 16px;
-	font-family: Georgia, 'Times New Roman', Times, serif;
+	font-family: 'Grenze Gotisch', Georgia, 'Times New Roman', Times, serif;
 	color: black;
+	background-color: black;
 }
 
 .show {
@@ -13,9 +14,9 @@ body {
 }
 
 .hide {
-	/* display: none; */
+	display: none !important;
 	opacity: 0;
-	position: absolute;
+	position: absolute !important;
 	top: -10000px;
 }
 
@@ -23,16 +24,206 @@ body {
 	font-family: 'Grenze Gotisch', Georgia, 'Times New Roman', Times, serif;
 }
 
-.letter-page {
-    background-image: url("https://i.pinimg.com/736x/2c/5e/a4/2c5ea4f663c6e4ae9d96fa1801254b8a.jpg");
-    background-size: cover;
-    min-height: 700px;
-    padding: 60px;
-    margin: 50px auto;
+.wrapper {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 15px;
+	height: 100vh;
+	position: relative;
 }
 
-@media (max-width: 768) {
-    .letter-page {
-       padding: 30px;
-    }
+#envelope, .letter-wrapper {
+	width: 100%;
+	height: 60vh;
+	max-height: 400px;
+	max-width: 750px;
+
+}
+
+#envelope {
+	background-color: yellow;
+	position: relative;
+	top: 0px;
+	transition: top 1s linear 1.75s;
+	background-image: url(../images/envelope.png);
+	background-size: cover;
+}
+
+#envelope::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	width: inherit;
+	height: inherit;
+	display: block;
+	background-image: url(../images/envelope.png);
+	background-size: cover;
+	background-position: right bottom;
+	clip-path: polygon(100% 100%, 100% 0%, 50% 50%, 0% 0%, 0% 100%);
+	z-index: 3;
+}
+
+#envelope .front-flap {
+	position: relative;
+	width: inherit;
+	height: inherit;
+	max-height: inherit;
+	filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.15));
+	z-index: 4;
+	cursor: pointer;
+	transition: transform 1.75s ease-in-out, z-index 0.1s linear 1.5s;
+}
+#envelope .front-flap:before {
+	content: '';
+	display: block;
+	width: inherit;
+	height: inherit;
+	background-image: url(../images/envelope.png);
+	background-size: cover;
+	clip-path: polygon(100% 0%, 50% 70%, 0% 0%);
+}
+#envelope .front-flap:after {
+	content: '';
+	position: absolute;
+	bottom: 50px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: block;
+	width: 100px;
+	height: 100px;
+	background-image: url(../images/seal.png);
+	background-size: contain;
+	border-radius: 50%;
+}
+
+#envelope.open {
+	top: 100vh;
+}
+
+#envelope.open .front-flap {
+	transform-origin: top center;
+	transform: rotateX(180deg);
+	z-index: 1;
+}
+#envelope.open ~ .letter {
+	top: 15px;
+	transform: translateY(0%);
+}
+
+
+.letter {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;;
+  	max-width: 750px;
+	padding: 15px;
+	margin: 0 auto;
+	z-index: 2;
+}
+
+.panel {
+    position: absolute;
+    width: 100%;
+    height: 33.3333%;
+    left: 0;
+    padding: 0;
+    transform-style: preserve-3d;
+    transition: transform 1.75s ease-in-out;
+	
+    background-size: cover;
+}
+
+.middle {
+    top: 33.333%;
+    height: 33.3333%;
+    z-index: 1;
+
+    background-image: url("../images/letter_02.png");
+	background-position-y: bottom;
+}
+
+.top {
+    top: 0;
+    transform-origin: bottom center;
+    transform: rotateX(-180deg);
+    z-index: 3;
+	
+    background-image: url("../images/letter_01.png");
+	background-position-y: center;
+}
+
+.bottom {
+    bottom: 0;
+    transform-origin: top center;
+    transform: rotateX(180deg);
+	transition-delay: 1s;
+    z-index: 2;
+
+    background-image: url("../images/letter_03.png");
+	background-position-y: top;
+}
+
+.letter.open .top,
+.letter.open .bottom {
+    transform: rotateX(0deg);
+}
+
+/* Scrollable letter content */
+.letter-content {
+    position: absolute;
+    inset: 0;
+    background-image: transparent;
+	background-size: cover;
+    padding: 45px 45px;
+    overflow-y: auto;
+    opacity: 0;
+	margin-top: -15px;
+    visibility: hidden;
+    transition: opacity .3s ease, margin-top 0.3s ease;
+    z-index: 4;
+    pointer-events: none;
+    scrollbar-width: thin;
+    scrollbar-color: #c5b9a5 transparent;
+}
+
+.letter.open .letter-content {
+    opacity: 1;
+	margin-top: 0;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 2.75s;
+}
+
+.letter-content p {
+    font-size: 18px;
+	font-weight: bold;
+    line-height: 1.2;
+	margin-bottom: 0.75rem;
+}
+
+.letter-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter-content::-webkit-scrollbar-thumb {
+    background: #c5b9a5;
+    border-radius: 10px;
+}
+
+.emblem {
+  	display: block;
+	max-width: 300px;
+  	margin: 0 auto 15px;
+}
+
+
+@media (max-width: 768px) {
+	#envelope, .letter-wrapper {
+		height: 40vh;
+	}
+
+	.letter-content {
+		padding: 30px 15px;
+	}
 }
