@@ -24,6 +24,30 @@ body {
 	font-family: 'Grenze Gotisch', Georgia, 'Times New Roman', Times, serif;
 }
 
+a {
+	color: green;
+	padding-bottom: 5px;
+	text-decoration: none;
+	max-width: calc(100% - 2rem);
+	display: inline-block;
+}
+a:hover {
+	color: green;
+}
+
+.link:before {
+	content: '';
+	display: inline-block;
+	margin-right: 10px;
+	margin-top: 3px;
+	width: 1rem;
+	height: 1rem;
+	background-image: url(../images/link-icon.png);
+	background-size: contain;
+	vertical-align: top;
+
+}
+
 .wrapper {
 	display: flex;
 	align-items: center;
@@ -175,7 +199,7 @@ body {
     inset: 0;
     background-image: transparent;
 	background-size: cover;
-    padding: 45px 45px;
+    padding: 60px 45px;
     overflow-y: auto;
     opacity: 0;
 	margin-top: -15px;
@@ -225,5 +249,9 @@ body {
 
 	.letter-content {
 		padding: 30px 15px;
+	}
+
+	.letter {
+		margin: 0 15px;
 	}
 }
