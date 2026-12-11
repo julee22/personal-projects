@@ -5,6 +5,8 @@ body {
 	font-family: 'Grenze Gotisch', Georgia, 'Times New Roman', Times, serif;
 	color: black;
 	background-color: black;
+	height: 100vh;
+	overflow-y: hidden;
 }
 
 .show {
@@ -25,14 +27,23 @@ body {
 }
 
 a {
-	color: green;
-	padding-bottom: 5px;
-	text-decoration: none;
-	max-width: calc(100% - 2rem);
-	display: inline-block;
+	color: initial;
+	text-decoration: dotted underline;
 }
 a:hover {
-	color: green;
+	color: initial;
+}
+
+.link, .link a {
+	color: black;
+	padding-bottom: 5px;
+	text-decoration: dotted underline;
+	display: flex;
+	cursor: pointer;
+}
+.link:hover, .link a:hover {
+	color: black;
+	text-decoration: underline;
 }
 
 .link:before {
@@ -54,7 +65,8 @@ a:hover {
 	justify-content: center;
 	padding: 15px;
 	height: 100vh;
-	position: relative;
+	/* position: relative;
+	overflow-y: hidden; */
 }
 
 #envelope, .letter-wrapper {
@@ -66,7 +78,6 @@ a:hover {
 }
 
 #envelope {
-	background-color: yellow;
 	position: relative;
 	top: 0px;
 	transition: top 1s linear 1.75s;
@@ -96,7 +107,7 @@ a:hover {
 	filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.15));
 	z-index: 4;
 	cursor: pointer;
-	transition: transform 1.75s ease-in-out, z-index 0.1s linear 1.5s;
+	transition: transform 1.5s ease-in, z-index 0.1s linear 1.3s;
 }
 #envelope .front-flap:before {
 	content: '';
@@ -146,6 +157,47 @@ a:hover {
 	z-index: 2;
 }
 
+#dresscode { 
+	background-image: url("../images/letter-full.jpg");
+    background-size: cover;
+}
+
+.inactive {
+	display: none;
+}
+
+.letter:not(.switch-animation) {
+	display: block;
+	z-index: 1;
+}
+.switch-animation {
+	animation: switchLetters 0.7s linear forwards;
+}
+
+@keyframes switchLetters {
+	0% {
+		display: block;
+		transform-origin: middle bottom;
+		transform: translateX(0);
+	}
+	50% {
+		transform: translateX(-100%) rotateZ(-30deg);
+		z-index: 2;
+	}
+	51% {
+		transform: translateX(-100%) rotateZ(-30deg);
+		z-index: 0;
+	}
+	99%{
+		display: block;
+	}
+	100% {
+		transform: translateX(0);
+		z-index: 0;
+		display: none;
+	}
+}
+
 .panel {
     position: absolute;
     width: 100%;
@@ -153,7 +205,7 @@ a:hover {
     left: 0;
     padding: 0;
     transform-style: preserve-3d;
-    transition: transform 1.75s ease-in-out;
+    transition: transform 1s ease-in-out;
 	
     background-size: cover;
 }
@@ -181,7 +233,7 @@ a:hover {
     bottom: 0;
     transform-origin: top center;
     transform: rotateX(180deg);
-	transition-delay: 1s;
+	transition-delay: 0.3s;
     z-index: 2;
 
     background-image: url("../images/letter_03.png");
@@ -204,7 +256,7 @@ a:hover {
     opacity: 0;
 	margin-top: -15px;
     visibility: hidden;
-    transition: opacity .3s ease, margin-top 0.3s ease;
+    transition: opacity .3s ease, margin-top 0.5s ease;
     z-index: 4;
     pointer-events: none;
     scrollbar-width: thin;
@@ -216,15 +268,16 @@ a:hover {
 	margin-top: 0;
     visibility: visible;
     pointer-events: auto;
-    transition-delay: 2.75s;
+    transition-delay: 1.5s;
 }
 
 .letter-content p {
     font-size: 18px;
 	font-weight: bold;
     line-height: 1.2;
-	margin-bottom: 0.75rem;
 }
+
+
 
 .letter-content::-webkit-scrollbar {
     width: 6px;
@@ -238,7 +291,7 @@ a:hover {
 .emblem {
   	display: block;
 	max-width: 300px;
-  	margin: 0 auto 15px;
+  	margin: 0 auto 30px;
 }
 
 
@@ -248,7 +301,7 @@ a:hover {
 	}
 
 	.letter-content {
-		padding: 30px 15px;
+		padding: 45px 20px;
 	}
 
 	.letter {

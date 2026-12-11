@@ -2,6 +2,7 @@
 // Copy
 const envelope = document.getElementById('envelope');
 const letter = document.getElementById('letter');
+const dresscode = document.getElementById('dresscode');
 
 $(document).ready(function() {
 });
@@ -15,6 +16,30 @@ function openLetter() {
       letter.classList.toggle('open');
       envelope.classList.toggle('hide');
     }, 3000);
+}
+
+function switchLetters(id) {
+  console.log("switchLetters called with id:", id);
+  if (dresscode.classList.contains('inactive')) {
+    dresscode.classList.remove('inactive');
+    dresscode.classList.add('open');
+  }
+
+  switch (id) {
+    // Switch to letter
+    case 'letter':
+      dresscode.classList.add('switch-animation');
+      letter.classList.remove('switch-animation');
+      break;
+    // Switch to dresscode
+    case 'dresscode':
+      letter.classList.add('switch-animation');
+      dresscode.classList.remove('switch-animation');
+      break;
+    default:
+      break;
+  }
+  // selectedLetter.classList.add('open');
 }
 
 // Play audio
