@@ -5,10 +5,12 @@ const letter = document.getElementById('letter');
 const dresscode = document.getElementById('dresscode');
 
 $(document).ready(function() {
+  playAudio("sound/bells.mp3");
 });
 
 // typewriter effect
 function openLetter() {
+  playAudio("sound/jingle-bells.mp3");
   console.log(envelope);
   envelope.classList.add('open');
 
